@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 
 // For local Android emulator, use 10.0.2.2 instead of localhost.
 // After Render deployment, replace this with your Render URL.
-const String apiBaseUrl = 'http://10.0.2.2:10000';
+const String apiBaseUrl = 'https://library-management-api-pok0.onrender.com';
 
 void main() {
   runApp(const LibraryApp());
