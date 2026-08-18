@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Flutter
@@ -17,14 +17,30 @@ jobs:
           flutter-version: '3.35.0'
           channel: stable
 
+      - name: Create Android project
+        run: |
+          mkdir /tmp/flutter_project
+          flutter create --platforms=android /tmp/flutter_project
+
+      - name: Copy application files
+        run: |
+          cp -r lib /tmp/flutter_project/
+          cp pubspec.yaml /tmp/flutter_project/
+
+          if [ -d "assets" ]; then
+            cp -r assets /tmp/flutter_project/
+          fi
+
       - name: Install dependencies
+        working-directory: /tmp/flutter_project
         run: flutter pub get
 
       - name: Build APK
+        working-directory: /tmp/flutter_project
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: library-management-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: /tmp/flutter_project/build/app/outputs/flutter-apk/app-release.apk
